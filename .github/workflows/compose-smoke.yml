@@ -14,7 +14,7 @@ jobs:
       - name: Build and boot clean stack
         run: |
           docker compose up -d --build
-          curl --fail --silent --show-error --retry 30 --retry-connrefused --retry-delay 2 http://127.0.0.1:8080/health
+          curl --fail --silent --show-error --retry 30 --retry-all-errors --retry-delay 2 --max-time 5 http://127.0.0.1:8080/health
           curl --fail --silent --show-error http://127.0.0.1:8080/ | grep 'Recruitment Workbench'
       - name: Run PostgreSQL and API checks
         run: docker compose exec -T workbench python -m pytest -q -s test_workbench.py
